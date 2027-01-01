@@ -1,6 +1,6 @@
--- Sở Tân Hub • PREMIUM (Blox Fruits)
+-- Sở Tân Điếu • PREMIUM (Blox Fruits)
 -- Up file nay len github roi lay link raw de loadstring
--- Sở Tân Hub • Tương thích executor cũ (Arceus X, Fluxus, v.v.): tự tạo hàm còn thiếu
+-- Sở Tân Điếu • Tương thích executor cũ (Arceus X, Fluxus, v.v.): tự tạo hàm còn thiếu
 if type(cloneref) ~= "function" then cloneref = function(x) return x end end
 if type(queue_on_teleport) ~= "function" then queue_on_teleport = function() end end
 if type(newcclosure) ~= "function" then newcclosure = function(f) return f end end
@@ -8320,7 +8320,7 @@ s090_fn_47 = function(__up)
                         r7 = r7(r12)
                         r5 = "HTTP " .. r7 .. ": " .. r6
                         r6 = warn
-                        r6("[Sở Tân Hub Webhook] " .. r5)
+                        r6("[Sở Tân Điếu Webhook] " .. r5)
                         __up[4][1](false, r5)
                         return
                     elseif _pc3 == 900074 then
@@ -8348,7 +8348,7 @@ s090_fn_47 = function(__up)
             r8 = r6
             r7 = r8:sub(1, 180)
             r5 = warn
-            r5("[Sở Tân Hub Webhook] Request failed: " .. r7)
+            r5("[Sở Tân Điếu Webhook] Request failed: " .. r7)
             __up[4][1](false, r7)
             return
         end
@@ -8683,7 +8683,7 @@ s092_fn_15 = function(__up)
         arg1.type = 10
         r10 = DateTime.now()
         r2 = r10:ToIsoDate()
-        arg1.content = "-# Sở Tân Hub | Blox Fruits • " .. r2
+        arg1.content = "-# Sở Tân Điếu | Blox Fruits • " .. r2
         r9[#r9 + 1] = arg1
         r4 = { flags = 32768 }
         r2 = {}
@@ -10082,7 +10082,7 @@ s093_fn_154 = function(__up)
                             _pc = 17900949
                         end
                     elseif _pc == 17900824 then
-                        arg2 = "Sở Tân Hub | Session Report"
+                        arg2 = "Sở Tân Điếu | Session Report"
                         _pc = 17900981
                     elseif _pc == 17900827 then
                         local _tv1, _tv2 = _tfor_fn[3](_tfor_st[3], _tfor_var[3])
@@ -10282,7 +10282,7 @@ s093_fn_154 = function(__up)
                         _pc = 17900628
                     elseif _pc == 17900998 then
                         r5 = DateTime.now()
-                        r35[#r35 + 1] = "-# Sở Tân Hub | Blox Fruits • " .. r5:ToIsoDate()
+                        r35[#r35 + 1] = "-# Sở Tân Điếu | Blox Fruits • " .. r5:ToIsoDate()
                         r3 = {}
                         _C2[1] = { type = 10 }
                         r4 = r35[1]
@@ -49152,7 +49152,7 @@ Layout = function(__up)
         r9 = {}
         r8 = {}
         r1 = r105("JobID [" .. game.PlaceId .. "]", "JobID", { Save = false, Callback = r110.TeleportJobID })
-        r2 = r105("Sở Tân Hub Premium [" .. game.PlaceId .. "]", "QuantumPremium", { Save = false, Callback = r110.TeleportQuantumPremium })
+        r2 = r105("Sở Tân Điếu Premium [" .. game.PlaceId .. "]", "QuantumPremium", { Save = false, Callback = r110.TeleportQuantumPremium })
         r5 = __up[22][1].setclipboard
         r6 = table.pack(tostring(game.JobId))
         r3 = table.pack(r20("Copy Current Job ID", r5, table.unpack(r6, 1, r6.n)))
@@ -50141,7 +50141,7 @@ end
 
 Helper_Quantum_INFO_3658 = function(__up)
     return function()
-        __up[1][1]("Sở Tân Hub (INFO)", "Sở Tân Hub Script is 100% Free and Keyless", 8)
+        __up[1][1]("Sở Tân Điếu (INFO)", "Sở Tân Điếu Script is 100% Free and Keyless", 8)
     end
 end
 
@@ -50204,7 +50204,7 @@ Finish = function(__up)
                     _pc = 48
                 end
             elseif _pc == 10 then
-                __up[15][1]("Sở Tân Hub Fully Loaded", "All Functions, Modules, Dependencies, Successfully loaded.", 8)
+                __up[15][1]("Sở Tân Điếu Fully Loaded", "All Functions, Modules, Dependencies, Successfully loaded.", 8)
                 r2 = task.delay
                 r3 = Helper_Quantum_INFO_3658({ __up[15] })
                 if not not __up[15][1] then
@@ -50293,7 +50293,7 @@ Finish = function(__up)
         elseif _pc == 2 then
             return false
         elseif _pc == 26 then
-            warn("[Sở Tân Hub] Failed to verify functions and UI before releasing saved settings")
+            warn("[Sở Tân Điếu] Failed to verify functions and UI before releasing saved settings")
             r2 = __up[4][1].Unload
             r2()
             return false
@@ -51080,7 +51080,7 @@ Start = function(__up)
         if r1 then
             return
         else
-            warn("[Sở Tân Hub] Boot failed: " .. tostring(r2))
+            warn("[Sở Tân Điếu] Boot failed: " .. tostring(r2))
             __up[1][1].Unload()
             return
         end
@@ -54749,7 +54749,7 @@ OpenWindow = function(__up)
         r9 = __up[1][1]
         _C2[1] = r9.CreateWindow
         arg1 = {}
-        arg1.Title = "Sở Tân Hub"
+        arg1.Title = "Sở Tân Điếu"
         arg1.Subtitle = "Blox Fruit"
         r6 = __up[2][1].Version
         arg1.Version = r6
@@ -55410,7 +55410,7 @@ LoadLibrary = function(__up)
             if not r2 then
                 r2 = "no library table returned"
             end
-            r3("[Sở Tân Hub] Library load failed: " .. r6(r2))
+            r3("[Sở Tân Điếu] Library load failed: " .. r6(r2))
             r2 = __up[1][1].Unload
             r2()
             return false
@@ -55437,7 +55437,7 @@ LoadLibrary = function(__up)
                     r2 = r1.new
                     r6 = __up[3][1].FolderName
                     r3.FolderName = r6
-                    r3.RootFolder = "Sở Tân Hub"
+                    r3.RootFolder = "Sở Tân Điếu"
                     r3.Theme = "Purple"
                     r1 = r2(r3)
                     if r1 then
@@ -55470,7 +55470,7 @@ LoadLibrary = function(__up)
                     return true
                 end
             end
-            warn("[Sở Tân Hub] Library loaded without the required CreateWindow API")
+            warn("[Sở Tân Điếu] Library loaded without the required CreateWindow API")
             __up[4][1] = r30
             r1 = __up[1][1].Unload
             r1()
@@ -58518,7 +58518,7 @@ Helper_New_Level_Reached_171 = function(__up)
                             r2 = r3.SendDataLog
                             r7 = __up[5][1](__up[1][1].Value)
                             r5 = "**New Level Reached:** " .. r7 .. " *(+" .. r4 .. ")*"
-                            r2(r3, "Sở Tân Hub | Level Up", r5)
+                            r2(r3, "Sở Tân Điếu | Level Up", r5)
                             break
                         else
                             break
@@ -70633,7 +70633,7 @@ Auth_Quantum_Onyx_Hub_Key_jso_2069 = function(__up)
             elseif _pc == 6600001 then
                 r2 = pcall
                 r3 = isfile
-                r2, r3 = r2(r3, "Sở Tân Hub/Key.json")
+                r2, r3 = r2(r3, "Sở Tân Điếu/Key.json")
                 if r2 then
                     _pc = 6600044
                 else
@@ -70642,7 +70642,7 @@ Auth_Quantum_Onyx_Hub_Key_jso_2069 = function(__up)
             elseif _pc == 6600007 then
                 r2 = pcall
                 r3 = readfile
-                r2, r3 = r2(r3, "Sở Tân Hub/Key.json")
+                r2, r3 = r2(r3, "Sở Tân Điếu/Key.json")
                 r11 = r3
                 if r2 then
                     r2 = type(r11)
@@ -70775,7 +70775,7 @@ EnvCheck_API_Event_2734 = function(__up)
             Alias = "APIServerBrowser",
         }
         _C10[1] = {
-            Title = "Sở Tân Hub API Servers",
+            Title = "Sở Tân Điếu API Servers",
             Height = 330,
             MaxRows = 50,
         }
@@ -71497,7 +71497,7 @@ PremiumBrowser = function(__up)
             tyrant = "Tyrant of the Skies",
         }
         _C8[1] = r31
-        r14 = Loader_v_Developer_713({ __up[3], { Auth_Quantum_Onyx_Hub_Key_jso_2069({ { Auth_Fn_1792 }, __up[2] }) }, { "Sở Tân Hub/Key.json" }, { {
+        r14 = Loader_v_Developer_713({ __up[3], { Auth_Quantum_Onyx_Hub_Key_jso_2069({ { Auth_Fn_1792 }, __up[2] }) }, { "Sở Tân Điếu/Key.json" }, { {
             Key = r31,
             Allowed = false,
             Reason = r31,
@@ -71615,7 +71615,7 @@ Helper_QuantumOnyx_4763 = function(__up)
             r3 = __up[4][1]
             r4 = __up[3][1]
         else
-            warn("[Sở Tân Hub] " .. __up[3][1] .. " failed to load: " .. tostring(r3))
+            warn("[Sở Tân Điếu] " .. __up[3][1] .. " failed to load: " .. tostring(r3))
             r2 = false
             r3 = __up[4][1]
             r4 = __up[3][1]
@@ -88700,7 +88700,7 @@ end
 
 SendDataLogNow = function(__up)
     return function()
-        __up[1][1]:SendDataLog("Sở Tân Hub | Session Report", "Triggered manually via UI button.", Helper_Webhook_delivered_6559({ __up[2] }))
+        __up[1][1]:SendDataLog("Sở Tân Điếu | Session Report", "Triggered manually via UI button.", Helper_Webhook_delivered_6559({ __up[2] }))
     end
 end
 
@@ -97665,7 +97665,7 @@ Main = function(__up)
                 LuarmorSdkUrl = "https://sdkapi-public.luarmor.net/library.lua",
                 LuarmorScriptId = "0ae9fe4cf963e3a13d25eed0e2ce5940",
                 KeyTier = __up[5][1],
-                FolderName = "Sở Tân Hub/BloxFruit",
+                FolderName = "Sở Tân Điếu/BloxFruit",
                 SaveFile = "BloxFruits",
                 HopDelay = 10,
             }

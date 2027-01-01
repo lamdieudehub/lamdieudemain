@@ -20,7 +20,7 @@ end
 
 function SaveSystem.new(FolderName: string?, LocalPlayer: any)
     local self = setmetatable({}, SaveSystem)
-    self.FolderName = FolderName or "Sở Tân Hub"
+    self.FolderName = FolderName or "Sở Tân Điếu"
     self.Settings = {}
     self.Keys = {}
     self.Controls = {}

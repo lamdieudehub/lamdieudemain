@@ -16932,7 +16932,7 @@ _F[48] = function(__up)
                 J = { nil }
                 M[1] = arg_1
                 J[1] = arg_2
-                b = "Sở Tân Hub Project"
+                b = "Sở Tân Điếu Project"
                 if type(J[1]) == "table" then
                     _pc = 2
                 else
@@ -17980,7 +17980,7 @@ _F[48] = function(__up)
                 tT[25] = 255
                 tT[6] = TT[1]
                 tT[3] = tT[1](tT[4], tT[5], tT[6])
-                tT[20] = "Sở Tân Hub <font color=\"#C084FC\">NEXT</font>"
+                tT[20] = "Sở Tân Điếu <font color=\"#C084FC\">NEXT</font>"
                 tT[17] = 2
                 tT[15] = 12
                 tT[5] = "TextLabel"
@@ -24889,7 +24889,7 @@ _F[48] = function(__up)
                 tT[118] = tT[119].Gotham
                 tT[121] = "TextColor3"
                 tT[119] = "Text"
-                tT[120] = "Drop .png/.jpg/.webm/.mp4 into Sở Tân Hub folder"
+                tT[120] = "Drop .png/.jpg/.webm/.mp4 into Sở Tân Điếu folder"
                 tT[124] = "Color3"
                 tT[125] = 110
                 tT[123] = Color3
@@ -31740,7 +31740,7 @@ local function main(...)
     L = { nil }
     L[1] = H
     i[1]._CurrentGui = nil
-    e.Save = { FolderName = "Sở Tân Hub", Settings = gT, _Keys = ST, RegisteredControls = CT, ActiveProfile = "[Auto]" }
+    e.Save = { FolderName = "Sở Tân Điếu", Settings = gT, _Keys = ST, RegisteredControls = CT, ActiveProfile = "[Auto]" }
     P = { nil }
     P[1] = e.Save
     H = _F[2]({})

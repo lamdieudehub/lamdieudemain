@@ -5340,7 +5340,7 @@ _F[11] = function(__up)
             warn("[Visuals] SummonIsland requires a valid island name string.")
             return
         else
-            __up[1][1].new("<Color=Purple>Sở Tân Hub: Summon Access<Color=/>"):Display()
+            __up[1][1].new("<Color=Purple>Sở Tân Điếu: Summon Access<Color=/>"):Display()
             k = 1200
             N = { heavendimension = { id = "112019130454374", name = "Heaven Dimension" }, pakistandimension = { id = "114643395007104", name = "Pakistan Dimension" }, redlegionhideout = { id = "92464509449341", name = "Red Legion Hideout" }, ripfamilyarena = { id = "126583730809783", name = "Rip Family Arena" }, pocketdimension = { id = "140099625700765", name = "Pocket Dimension" }, ripfamilyhideout = { id = "130904141033359", name = "Rip Family Hideout" } }
             if not C.SpawnedIslands then
@@ -5393,7 +5393,7 @@ _F[10] = function(__up)
     return function(arg_1, arg_2, arg_3, arg_4, arg_5)
         local I, N, W, Y, Z, __st_tmp, a, k, l, y
         k = { nil }
-        __up[1][1].new("<Color=Purple>Sở Tân Hub: Gifted you Rouge Fruit<Color=/>"):Display()
+        __up[1][1].new("<Color=Purple>Sở Tân Điếu: Gifted you Rouge Fruit<Color=/>"):Display()
         Z = { nil }
         Z[1] = false
         k[1] = false
@@ -5447,7 +5447,7 @@ _F[9] = function(__up)
     return function(arg_1)
         local I, N, W, X, Y, Z, __st_tmp, a, k, l, y
         k = { nil }
-        __up[1][1].new("<Color=Purple>Sở Tân Hub: Gifted you Black Nuke<Color=/>"):Display()
+        __up[1][1].new("<Color=Purple>Sở Tân Điếu: Gifted you Black Nuke<Color=/>"):Display()
         Z = { nil }
         Z[1] = false
         k[1] = false
@@ -5502,7 +5502,7 @@ end
 _F[8] = function(__up)
     return function(arg_1, arg_2, arg_3, arg_4)
         local I, N, W, X, Y, Z, __st_tmp, a, g, k, l, y
-        __up[1][1].new("<Color=Purple>Sở Tân Hub: Gifted you Black Blast<Color=/>"):Display()
+        __up[1][1].new("<Color=Purple>Sở Tân Điếu: Gifted you Black Blast<Color=/>"):Display()
         I = require(__up[2][1].Effect.Container.Yoru2.SlashV3)
         Z = { nil }
         Z[1] = I
@@ -5549,7 +5549,7 @@ end
 _F[7] = function(__up)
     return function(arg_1)
         local I, N, W, Z, __st_tmp, k, l, y
-        __up[1][1].new("<Color=Purple>Sở Tân Hub: Gifted you Tensei<Color=/>"):Display()
+        __up[1][1].new("<Color=Purple>Sở Tân Điếu: Gifted you Tensei<Color=/>"):Display()
         Z = __up[2][1].Effect.Container.tensei.orb.Part
         if not Z:FindFirstChild("sfx") then
             k = Instance.new("Sound")
@@ -5588,7 +5588,7 @@ _F[6] = function(__up)
         local D, I, M, N, P, Q, R, V, W, X, Y, Z, __st_tmp, a, g, k
         local l, m, n, t, v, y
         y = { nil }
-        __up[1][1].new("<Color=Purple>Sở Tân Hub: Gifted you All Kamui<Color=/>"):Display()
+        __up[1][1].new("<Color=Purple>Sở Tân Điếu: Gifted you All Kamui<Color=/>"):Display()
         a = { nil }
         X = { nil }
         I = game:GetService("Lighting")
@@ -5647,7 +5647,7 @@ end
 _F[5] = function(__up)
     return function(arg_1, arg_2)
         local Z, __st_tmp
-        __up[1][1].new("<Color=Purple>Sở Tân Hub: Rain Fruits<Color=/>"):Display()
+        __up[1][1].new("<Color=Purple>Sở Tân Điếu: Rain Fruits<Color=/>"):Display()
         __st_tmp = task.spawn
         Z = _F[67]({ __up[2], __up[3], __up[1], __up[4] })
         __st_tmp(Z)
@@ -5661,7 +5661,7 @@ _F[4] = function(__up)
         local T, V, W, X, Y, Z, Zy, __st_tmp, a, b, cy, ey, f, g, h, i
         local k, ky, l, m, n, oy, py, q, ry, sy, t, uy, v, wy, xy, y
         local yy, zy
-        __up[1][1].new("<Color=Purple>Sở Tân Hub: Gifted you Celestial Art<Color=/>"):Display()
+        __up[1][1].new("<Color=Purple>Sở Tân Điếu: Gifted you Celestial Art<Color=/>"):Display()
         I = require
         N = { __up[2][1]:WaitForChild("Util") }
         k = { nil }
@@ -5837,7 +5837,7 @@ _F[3] = function(__up)
         local T, V, W, X, Y, Z, Zy, __st_tmp, a, b, cy, ey, f, g, h, i
         local k, ky, l, m, n, oy, py, q, ry, sy, t, uy, v, wy, xy, y
         local yy, zy
-        __up[1][1].new("<Color=Purple>Sở Tân Hub: Gifted you Divine Art<Color=/>"):Display()
+        __up[1][1].new("<Color=Purple>Sở Tân Điếu: Gifted you Divine Art<Color=/>"):Display()
         I = require
         N = { __up[2][1]:WaitForChild("Util") }
         k = { nil }
@@ -6008,7 +6008,7 @@ _F[2] = function(__up)
     return function(arg_1, arg_2, arg_3, arg_4, arg_5, arg_6)
         local D, F, H, I, M, N, P, Q, R, V, W, X, Y, Z, __st_tmp, a
         local f, g, k, l, m, n, q, t, v, y
-        __up[1][1].new("<Color=Purple>Sở Tân Hub: Gifted you Triple Darkblade<Color=/>"):Display()
+        __up[1][1].new("<Color=Purple>Sở Tân Điếu: Gifted you Triple Darkblade<Color=/>"):Display()
         I = require(__up[2][1].Effect.Container.Yoru2.SphereSlicesV2)
         Z = { nil }
         Z[1] = I

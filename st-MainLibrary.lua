@@ -34,13 +34,13 @@ function Loader:Build()
     end
     while self.Waiting > 0 do task.wait() end
     for _, v in ipairs(Config.Files) do
-        self.Library[v] = assert(self.Chunks[v], "[Sở Tân Hub] " .. v .. " could not be loaded")(self.Library)
+        self.Library[v] = assert(self.Chunks[v], "[Sở Tân Điếu] " .. v .. " could not be loaded")(self.Library)
     end
     return self.Library.Create
 end
 
 if not Loader:Supported() then
-    warn("[Sở Tân Hub] unsupported environment")
+    warn("[Sở Tân Điếu] unsupported environment")
     return
 end
 

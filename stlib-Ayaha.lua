@@ -64,7 +64,7 @@ function Ayaha.Data()
 end
 
 function Ayaha.Face(Folder: any)
-    Folder = type(Folder) == "string" and Folder ~= "" and Folder or "Sở Tân Hub"
+    Folder = type(Folder) == "string" and Folder ~= "" and Folder or "Sở Tân Điếu"
     local Resolve = AssetCallback()
     if type(writefile) ~= "function" or type(Resolve) ~= "function" or type(Font) == "nil" then return nil end
     local Direction = Folder .. "/Assets"

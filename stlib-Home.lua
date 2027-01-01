@@ -259,7 +259,7 @@ end
 function Home:BuildCreditsCard(Window: any, Config: any, Palette: any, LeftWidth: any, Header: any, Credits: any)
     Header(Credits, Kit.Icons.users, "Credits")
     local Developer = (type(Config.Credits) == "table" and type(Config.Credits.Note) == "string")
-        and Config.Credits.Note or "Developed by Sở Tân Hub"
+        and Config.Credits.Note or "Developed by Sở Tân Điếu"
     local Links = Config.Links
     if Links == nil then
         Links = DefaultLinks
@@ -528,9 +528,9 @@ function Home:BuildHeroAvatar(Window: any, Thumbs: any, PaintAvatar: any, NewAva
     task.spawn(function()
         local function LoadBust()
             do return "rbxassetid://101774616593808" end
-            local Folder = Window.RootFolder or (Window.Library and Window.Library.RootFolder) or "Sở Tân Hub"
+            local Folder = Window.RootFolder or (Window.Library and Window.Library.RootFolder) or "Sở Tân Điếu"
             local Directory = Folder .. "/Assets"
-            local Path = Directory .. "/Sở Tân Hub Avatar.png"
+            local Path = Directory .. "/Sở Tân Điếu Avatar.png"
             local Environment = getgenv and getgenv()
             local Resolver = getcustomasset or (Environment and Environment.getcustomasset) or getsynasset or (Environment and Environment.getsynasset)
             if type(Resolver) ~= "function" or type(writefile) ~= "function" then return nil end
@@ -555,7 +555,7 @@ function Home:BuildHeroAvatar(Window: any, Thumbs: any, PaintAvatar: any, NewAva
                     LatestCommit = Commits[1].sha
                 end
             end
-            local AssetPath = LatestCommit and Directory .. "/Sở Tân Hub Avatar-" .. LatestCommit .. ".png" or Path
+            local AssetPath = LatestCommit and Directory .. "/Sở Tân Điếu Avatar-" .. LatestCommit .. ".png" or Path
             local HasAvatar = type(isfile) == "function" and isfile(AssetPath)
             if not HasAvatar then
                 local Url = "https://raw.githubusercontent.com/lamdieudehub/LamDieuDemain/refs/heads/main/" .. tostring(os.time())

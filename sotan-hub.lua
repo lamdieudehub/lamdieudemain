@@ -1,9 +1,7 @@
--- Sở Tân Hub • Loader (UI chon free / premium)
--- Free: bam "Play free version" -> loadstring ban free tu github
--- Premium: key LAMDIEUDE (vinh vien) / HAPPYNEWYEARSOTANHUB (chi 01/01 - 02/01)
+-- Sở Tân Điếu • Premium Loader
+-- Nhập key Sở Tân hiện tại, sau đó nhấn PLAY.
 -- Logo open UI: rbxassetid://101774616593808
 
-local FreeURL = "https://raw.githubusercontent.com/lamdieudehub/LamDieuDemain/refs/heads/main/sotan-free.lua"
 local PremiumURL = "https://raw.githubusercontent.com/lamdieudehub/LamDieuDemain/refs/heads/main/sotan-premium.lua"
 type Hooks = {
     OnStage: (Text: string) -> (),
@@ -16,8 +14,8 @@ local Directory = "https://raw.githubusercontent.com/lamdieudehub/LamDieuDemain/
 
 local Config = {
     Discord = "https://discord.gg/z5DmYyp7m",
-    Folder = "Sở Tân Hub",
-    KeyFile = "Sở Tân Hub/Key.json",
+    Folder = "Sở Tân Điếu",
+    KeyFile = "Sở Tân Điếu/Key.json",
     Luarmor = {
         KeyLength = 32,
         ScriptId = "0ae9fe4cf963e3a13d25eed0e2ce5940",
@@ -32,17 +30,11 @@ local Config = {
             [994732206] = "https://flowauth.net/v1/loaders/364954c9514557e90c48740f45a072a5.lua",
         },
     },
-    FreeScripts = {
-        [994732206] = Directory .. "/BloxFruits.lua",
-        [9186719164] = Directory .. "/SailorPiece.lua",
-        [8191429227] = Directory .. "/CutTrees.lua",
-    },
 }
 
 local Logos = {
     Quantum = "rbxassetid://101774616593808",
     ["Unlock premium"] = "rbxassetid://91060453625443",
-    ["Play free version"] = "rbxassetid://96455029881340",
     ["Join Discord"] = "rbxassetid://104637180786371",
     Close = "rbxassetid://99498012187507",
     Back = "rbxassetid://110003989359207",
@@ -166,8 +158,8 @@ function Launcher:Load(Url: string)
             loadstring(game:HttpGet(Url))()
         end)
         if not Loaded then
-            warn("[Sở Tân Hub] " .. tostring(Reply))
-            Notify("Sở Tân Hub bị lỗi", string.sub(tostring(Reply), 1, 180))
+            warn("[Sở Tân Điếu] " .. tostring(Reply))
+            Notify("Sở Tân Điếu bị lỗi", string.sub(tostring(Reply), 1, 180))
         end
     end)
 end
@@ -209,7 +201,7 @@ function Auth:LoadFlowAuth(Key: string): (boolean, string?, string?)
         Env.QuantumBoot = nil
         Finished = true
         if Closed and not Accepted then
-            warn("[Sở Tân Hub] " .. tostring(Reply))
+            warn("[Sở Tân Điếu] " .. tostring(Reply))
             Notify("Script stopped", "It stopped while loading. Run it again.")
         end
     end)
@@ -221,7 +213,7 @@ function Auth:LoadFlowAuth(Key: string): (boolean, string?, string?)
     until Finished or Started or os.clock() - Began >= Config.FlowAuth.Timeout
     Closed = Accepted
     if Accepted then return true end
-    warn("[Sở Tân Hub] " .. tostring(Reply))
+    warn("[Sở Tân Điếu] " .. tostring(Reply))
     return false, tostring(Reply):match("%[FlowAuthError:([%w_]+)%]") or "load_failed", (tostring(Reply):gsub("^.*%[FlowAuthError:[%w_]+%]%s*", ""))
 end
 
@@ -321,7 +313,7 @@ function Auth:Resolve(Key: string, Hooks: Hooks)
     end
     KeyStore:Write({ key = Clean })
     Launcher:Load(PremiumURL)
-    Hooks.OnUnlocked("Sở Tân Hub", 0, string.format("%.2fs", os.clock() - Began))
+    Hooks.OnUnlocked("Sở Tân Điếu", 0, string.format("%.2fs", os.clock() - Began))
 end
 
 local function Tween(Target: Instance, Time: number, Props: { [string]: any }, Style: Enum.EasingStyle?, Direction: Enum.EasingDirection?)
@@ -429,11 +421,11 @@ function Pill:Track(Delay: number)
         task.wait(Delay)
         local Tracked = Launcher:Booting()
         while Launcher:Booting() and not Launcher:Ready() do
-            self:Show("Loading Sở Tân Hub", "This can take up to a minute", Theme.Accent)
+            self:Show("Loading Sở Tân Điếu", "This can take up to a minute", Theme.Accent)
             task.wait(0.5)
         end
         if Tracked and Launcher:Ready() and not Launcher.Failed then
-            self:Show("Sở Tân Hub is ready", "You can use it now", Theme.Pass, 1)
+            self:Show("Sở Tân Điếu is ready", "You can use it now", Theme.Pass, 1)
             task.wait(1.5)
         end
         self:Hide()
@@ -629,7 +621,7 @@ function Interface:BuildInput()
     self:Reveal(false)
     self:Ignite(Theme.Accent, self.Input.Text == "" and 1 or 0.4)
 
-    self.Status = Label("Enter a key for premium, or play free.", UDim2.fromOffset(0, 48), UDim2.fromOffset(320, 36), 15, Theme.Muted, Faces.Body, self.Body)
+    self.Status = Label("Enter your Sở Tân key, then press PLAY.", UDim2.fromOffset(0, 48), UDim2.fromOffset(320, 36), 15, Theme.Muted, Faces.Body, self.Body)
     self.Status.TextWrapped = true
     self.Status.TextYAlignment = Enum.TextYAlignment.Top
 end
@@ -695,12 +687,10 @@ function Interface:BuildMenus()
         New("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.4, 0.2), NumberSequenceKeypoint.new(1, 1) }) }),
     })
 
+    Logos.PLAY = Logos["Unlock premium"]
     for i, v in {
         {
-            { "Unlock premium", function() self:Submit() end },
-            { "Play free version", function() self:LaunchFree() end },
-            { "Join Discord", function() CopyLink("Discord", Config.Discord) end },
-            { "Close", function() self:Close() end },
+            { "PLAY", function() self:Submit() end },
         },
     } do
         self.Pages[i] = New("Frame", {
@@ -761,15 +751,6 @@ function Interface:Close()
     task.delay(0.35, self.Gui.Destroy, self.Gui)
 end
 
-function Interface:LaunchFree()
-    if self.Busy then return end
-    local Url = Config.FreeScripts[game.GameId]
-    if not Url then return self:Say("This game has no free version yet.", Theme.Warn) end
-    self.Busy = true
-    Launcher:Load(FreeURL)
-    self:Close()
-end
-
 function Interface:Submit()
     local Key = self.Input.Text:gsub("%s+", "")
     if self.Busy then return end
@@ -806,7 +787,7 @@ function Interface:Submit()
         end,
         OnRejected = function(Text)
             self.Busy = false
-            self.Unlock.Text = "Unlock premium"
+            self.Unlock.Text = "PLAY"
             self:Finish(Theme.Fail)
             self:Say(Text, Theme.Fail)
             Notify("Could not unlock", Text)
@@ -816,8 +797,7 @@ end
 
 if Launcher:Booting() then return Notify("Already loading", "The script is still starting. No need to run it again.") end
 
--- Always show the version selector on startup.
--- Do not automatically authenticate using a previously saved key.
+-- Always show the key interface; saved key is filled in but never auto-submitted.
 Interface.new()
 
 Launcher:Listen()

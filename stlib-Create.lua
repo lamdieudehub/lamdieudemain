@@ -15,7 +15,7 @@ function QuantumOnyx:SetupState(Config: any, Window: any)
     Window.Save = self.Save
     Window.RootFolder = Config.RootFolder or self.RootFolder or self.Save.FolderName
     Window.Config = Config
-    Window.Title = Config.Title or "Sở Tân Hub"
+    Window.Title = Config.Title or "Sở Tân Điếu"
     Window.Subtitle = Config.Subtitle or "Untitled"
     Window.Version = Config.Version or "v1.0"
     Window.ThemeName = Config.Theme or self.ThemeName or "Purple"

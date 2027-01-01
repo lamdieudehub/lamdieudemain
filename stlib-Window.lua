@@ -20,7 +20,7 @@ function QuantumOnyx.new(Options: { [string]: any }?)
     Options = Options or {}
     Shared:LoadRemoteIcons()
     local self = setmetatable({}, QuantumOnyx)
-    local SaveFolder = Options.FolderName or "Sở Tân Hub"
+    local SaveFolder = Options.FolderName or "Sở Tân Điếu"
     self.RootFolder = Options.RootFolder or SaveFolder:match("^(.*)/[^/]+$") or SaveFolder
     self.Save = SaveSystem.new(SaveFolder, Services.Players.LocalPlayer)
     self.Themes = Themes
@@ -248,7 +248,7 @@ function WindowMT:ApplyUIScale(Scale: any, Silent: boolean?)
     if not Silent then
         self.Save:Save("_opt_UIScale", Wanted)
         local Wrote = self.Save:Flush()
-        if not Wrote then warn("[Sở Tân Hub] scale could not be written: " .. tostring(self.Save.LastError)) end
+        if not Wrote then warn("[Sở Tân Điếu] scale could not be written: " .. tostring(self.Save.LastError)) end
     end
     return Effective
 end
