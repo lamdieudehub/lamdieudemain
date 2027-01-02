@@ -58,8 +58,17 @@ Board = function(up1)
             r6 = up1.CanSit
             r6(r12)
             if humanoid.SeatPart then
+                -- [PATCH] Dang ngoi dung ghe cua thuyen nay -> giu nguyen, khong da ra
+                local stSeat = humanoid.SeatPart
+                if arg1 and stSeat:IsDescendantOf(arg1) then
+                    up1.SitStuckAt = nil
+                    return
+                end
+
+                -- Ngoi nham ghe khac -> moi da ra de ngoi lai
                 humanoid.Sit = false
                 humanoid.Jump = true
+                task.wait(0.25)
             elseif humanoid.Sit then
                 r7 = r12
                 if r7:HasTag("ServerSeated") then
@@ -69,7 +78,7 @@ Board = function(up1)
                     r8 = up1.SitStuckAt or tick()
                     r6.SitStuckAt = r8
                     r6 = tick()
-                    if 1 < r6 - up1.SitStuckAt then
+                    if 2.5 < r6 - up1.SitStuckAt then
                         up1.SitStuckAt = nil
                         r7 = false
                         humanoid.Sit = r7
@@ -9762,7 +9771,17 @@ Loader_cannot_read_shoot_upvalu_11632 = function(up1, up2, cell3)
         end
         if r2 then
             r3 = tostring(r5)
-            error("cannot read shoot upvalues: " .. r3)
+            do
+                -- [PATCH] Bao loi ro thay vi bi pcall nuot
+                local _m = "cannot read shoot upvalues: " .. r3
+                getgenv().__SoTanWarned = getgenv().__SoTanWarned or {}
+                if not getgenv().__SoTanWarned[_m] then
+                    getgenv().__SoTanWarned[_m] = true
+                    warn("[SoTan Fix] " .. _m)
+                end
+
+                error(_m)
+            end
         end
 
         r2, r3, r4 = pairs(r5)
@@ -9939,6 +9958,13 @@ Loader_cannot_read_shoot_upvalu_11632 = function(up1, up2, cell3)
                 r3 = r5
                 _pc2 = 19800264
             elseif _pc2 == 22900067 then
+                -- [PATCH] Bao loi ro thay vi bi pcall nuot
+                getgenv().__SoTanWarned = getgenv().__SoTanWarned or {}
+                if not getgenv().__SoTanWarned.validator then
+                    getgenv().__SoTanWarned.validator = true
+                    warn("[SoTan Fix] validator numeric upvalues not found (game update? combat se khong chay)")
+                end
+
                 error("validator numeric upvalues not found")
                 return
             elseif _pc2 == 22900108 then
@@ -25368,6 +25394,13 @@ Http_GrapplingHookClient_comp_2429 = function(up1, up2, up3, cell4, up5, cell6)
         end
 
         if up1 and not r7 then
+            -- [PATCH] Bao loi ro thay vi bi pcall nuot
+            getgenv().__SoTanWarned = getgenv().__SoTanWarned or {}
+            if not getgenv().__SoTanWarned.grapple then
+                getgenv().__SoTanWarned.grapple = true
+                warn("[SoTan Fix] GrapplingHookClient component unavailable (game doi module, tinh nang moc khong chay)")
+            end
+
             error("GrapplingHookClient component unavailable")
         end
 
@@ -51672,6 +51705,9 @@ AntiDebug_HttpService_10497 = function(cell1, cell2)
                     if not isfolder("Sở Tân Hub/hop_data") then
                         makefolder("Sở Tân Hub/hop_data")
                     end
+                    if not isfolder("SoTanHop") then
+                        makefolder("SoTanHop")
+                    end
                 end
 
                 r21 = game
@@ -51685,12 +51721,21 @@ AntiDebug_HttpService_10497 = function(cell1, cell2)
                 end
 
                 r21 = r3
+                -- [PATCH] Cho phep mo lai Menu Hop: thu vien chi cho tao 1 Window
+                -- ma khong bao gio reset co -> lan bam thu 2 bi error bi pcall nuot.
+                r21.LOADED_UI_LIBRARY = nil
                 r22 = {
                     Title = "Sở Tân Điếu Hub",
                     SubTitle = "Menu Hop",
-                    ScriptFolder = r34,
+                    ScriptFolder = "SoTanHop",
                 }
-                r20 = r21:MakeWindow(r22)
+                local _hopOk, _hopWin = pcall(r21.MakeWindow, r21, r22)
+                if not _hopOk then
+                    warn("[SoTan Fix] Menu Hop khong mo duoc: " .. tostring(_hopWin))
+                    return
+                end
+
+                r20 = _hopWin
                 _C35[1] = 413117291
                 r3 = cell1[1].HopEvents
                 r8 = {}
@@ -69569,7 +69614,39 @@ Loader_Fn_12926 = function()
 end
 
 Driving = function(u)
-    return u ~= nil and require(replicated.Controllers.BoatController).getDrivenBoat() == u
+    -- [PATCH] Nhan dien "dang lai thuyen" an toan, khong chet khi game doi module
+    if u == nil then
+        return false
+    end
+
+    local ok, res = pcall(function()
+        local ctrls = replicated:FindFirstChild("Controllers")
+        local bc = ctrls and ctrls:FindFirstChild("BoatController")
+        if not bc then
+            return nil
+        end
+
+        local mod = require(bc)
+        local getter = mod and (mod.getDrivenBoat or mod.GetDrivenBoat)
+        if type(getter) == "function" then
+            return getter()
+        end
+
+        return nil
+    end)
+    if ok and res ~= nil then
+        return res == u
+    end
+
+    -- Fallback: dang ngoi tren ghe lai cua dung chiec thuyen nay
+    local char = plr and plr.Character
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+    local seat = hum and hum.SeatPart
+    if seat and seat:IsDescendantOf(u) then
+        return true
+    end
+
+    return false
 end
 
 Helper_Bird_Bird_Phoenix_10051 = function()
@@ -71858,6 +71935,12 @@ Map_2 = function(up1)
             if F.CaveWhy then
                 local u=F.CaveWhy
                 F.CaveWhy=nil
+                getgenv().__SoTanWarned = getgenv().__SoTanWarned or {}
+                if not getgenv().__SoTanWarned.cave then
+                    getgenv().__SoTanWarned.cave = true
+                    warn("[SoTan Fix] Cave module loi: " .. tostring(u))
+                end
+
                 error(u, 0)
             end
 
@@ -115306,7 +115389,7 @@ Crypto_UDim2_15210 = function(up1, cell2, cell3, up4, up5, cell6)
 
         local r3 = cell3[1]
         if r3 then
-            up4.Position = up5(__imul32("UDim2", r3)((not r2).Scale, cell6[1].X.Offset + r1.X, cell6[1].Y.Scale, cell6[1].Y.Offset + r1.Y))
+            up4.Position = up5(UDim2.new(cell6[1].X.Scale, cell6[1].X.Offset + r1.X, cell6[1].Y.Scale, cell6[1].Y.Offset + r1.Y))
         end
     end
 end
@@ -116272,7 +116355,8 @@ CreateWindow = function(__up)
         if r6 then
             _C100[1] = r6
         else
-            r20 = UDim2.new(0, 38, 0.45, 0)
+            -- [PATCH] Doi vi tri mac dinh cua nut Open ra khoi khu vuc la ban
+            r20 = UDim2.new(1, -70, 0.35, 0)
             _C100[1] = r20
         end
 
@@ -117211,5 +117295,90 @@ Main = function(...)
     _C13[1] = bit32.bxor(_C13[1], bit32.bxor(arg3, 1884071684))
     Crypto_SoTan_Hub_Script_is_alr_1799(u10, u16)(237761312)
 end
+
+--============================================================
+-- [PATCH] FIX LÁI THUYỀN SEA EVENT (fallback độc lập module game)
+-- Hub gốc lái thuyền bằng cách chiếm input của BoatController (module nội bộ
+-- của game). Game update đổi module đó -> code lỗi nhưng bị pcall nuốt nên
+-- console không thấy gì: thuyền đứng im, Board đá ghế lặp lại liên tục.
+-- Vòng dưới đây phát hiện "hub không lái được" (thuyền đứng im > 2s dù đang
+-- ngồi ghế lái với SailBoats bật) rồi tự lái bằng PivotTo.
+--   Tắt patch : _G.SailFallbackFix = false
+--   Tốc độ    : _G.SailFallbackSpeed = 200
+--============================================================
+if _G.SailFallbackFix == nil then _G.SailFallbackFix = true end
+_G.SailFallbackSpeed = tonumber(_G.SailFallbackSpeed) or 200
+
+task.spawn(function()
+    local LP = game:GetService("Players").LocalPlayer
+
+    local Zones = {
+        ["Lv 1"] = Vector3.new(-21998, 30, -682),
+        ["Lv 2"] = Vector3.new(-26780, 30, -823),
+        ["Lv 3"] = Vector3.new(-31172, 30, -2257),
+        ["Lv 4"] = Vector3.new(-34055, 30, -2560),
+        ["Lv 5"] = Vector3.new(-38888, 30, -2163),
+        ["Lv 6"] = Vector3.new(-44542, 30, -1245),
+        ["Lv Infinite"] = Vector3.new(-58500, 31, -2538),
+    }
+
+    local lastPos, lastMoveAt = nil, 0
+    local fallbackDriving = false
+    local warned = false
+
+    while true do
+        task.wait(0.1)
+        local ok, err = pcall(function()
+            if not _G.SailFallbackFix then fallbackDriving = false return end
+            if not _G.SailBoats or _G.AutoSeaEventWithFriend then fallbackDriving = false return end
+            if type(SeaPrey) == "function" and SeaPrey() then fallbackDriving = false return end
+            if _G.Leviathan1 and type(CheckFrozenDimension) == "function" and CheckFrozenDimension() then fallbackDriving = false return end
+            if type(CheckBoat) ~= "function" then return end
+
+            local boat = CheckBoat()
+            if not boat or not boat.Parent then fallbackDriving = false return end
+
+            local char = LP.Character
+            local hum = char and char:FindFirstChildOfClass("Humanoid")
+            local seat = hum and hum.SeatPart
+            if not (seat and seat:IsA("VehicleSeat") and seat:IsDescendantOf(boat)) then
+                fallbackDriving = false
+                return
+            end
+
+            -- Hub đang tự lái được (thuyền có nhúc nhích) thì không đụng vào
+            local pos = boat:GetPivot().Position
+            if lastPos and (pos - lastPos).Magnitude > 2 then
+                lastMoveAt = tick()
+            end
+            lastPos = pos
+            if not fallbackDriving and (tick() - lastMoveAt) < 2 then
+                return
+            end
+
+            local target = Zones[_G.DangerSc] or Zones["Lv 6"]
+            local flat = Vector3.new(target.X - pos.X, 0, target.Z - pos.Z)
+            if flat.Magnitude < 60 then
+                fallbackDriving = false
+                return
+            end
+
+            fallbackDriving = true
+            if not warned then
+                warned = true
+                warn("[SoTan Fix] Hub khong tu lai duoc -> fallback dang lai thuyen.")
+            end
+
+            local speed = tonumber(_G.SailFallbackSpeed) or 200
+            local step = flat.Unit * speed * 0.1
+            local newPos = Vector3.new(pos.X + step.X, pos.Y, pos.Z + step.Z)
+            boat:PivotTo(CFrame.lookAt(newPos, newPos + flat.Unit))
+        end)
+        if not ok then
+            warn("[SoTan Fix] Sail fallback loi: " .. tostring(err))
+            task.wait(1)
+        end
+    end
+end)
 
 return Main(...)
